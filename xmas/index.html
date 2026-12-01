@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pixel Village Christmas</title>
+<meta name="description" content="Find your name and walk around the Pixel Village Christmas market.">
+<meta name="theme-color" content="#0d1030">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="ui" hidden>
+  <div id="topbar">
+    <div class="tl"><button id="mapbtn" hidden>🗺 Map</button><div id="who"></div></div>
+    <button id="snd" aria-label="Sound on/off">🔇</button>
+  </div>
+  <div id="place" hidden></div>
+  <div id="hint">Tap anywhere to walk</div>
+  <div id="toast"></div>
+  <button id="act" hidden></button>
+</div>
+
+<div id="start" hidden>
+  <div class="panel">
+    <div class="tiny">🎄 Christmas Day 2026 🎄</div>
+    <h1>Merry Christmas<span>from Pixel Village</span></h1>
+    <label for="q">Find your name</label>
+    <div class="search">
+      <input id="q" type="text" placeholder="@handle" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <ul id="sugg"></ul>
+    </div>
+    <p id="msg"></p>
+    <button id="go" class="btn red">Find me</button>
+    <button id="visit" class="btn">Just visit</button>
+    <p class="small">Commented on our Christmas market videos? You're a guest!</p>
+  </div>
+</div>
+
+<div id="picker" class="modal" hidden>
+  <div class="panel">
+    <h2>Pick your ornament</h2>
+    <div id="swatches"></div>
+    <button id="pickcancel" class="btn">Not now</button>
+  </div>
+</div>
+
+<div id="cardview" class="modal" hidden>
+  <div class="panel">
+    <img id="cardimg" alt="Your Pixel Village Christmas card">
+    <p class="small">Didn't download? Press and hold the picture to save it.</p>
+    <a id="carddl" class="btn red" download="pixel-village-christmas.png">Download again</a>
+    <button id="cardclose" class="btn">Close</button>
+  </div>
+</div>
+
+<audio id="carol" src="assets/carol.mp3" loop preload="none"></audio>
+<script src="markets.config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
